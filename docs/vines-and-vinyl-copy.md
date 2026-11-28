@@ -88,8 +88,7 @@ wines question already asks 3–4).
 | Makers | Winemakers, cheesemakers and local food makers — every table staffed by the person who made it. | Winemakers, cheesemakers and local food makers, every tasting included. |
 | Music | Crates of jazz, funk, soul and disco spinning all afternoon from some of Melbourne’s best selectors — come for a boogie. | Crates of jazz, funk, soul and disco all afternoon from some of Melbourne’s best DJs. Come thirsty, come for a boogie. |
 | Wander all afternoon | The gallery hall, Atrium, deck and gardens are all yours — find a spot by the speakers or out in the sun. Made for grown-ups, but kids come free with an adult. | — |
-| Hero descriptor (between wordmark and offer) | An afternoon of wine, cheese, local food and guest DJs. | — |
-| Early bird tickets (offer line) | Sign up and get early-bird tickets days before anyone else. On sale Sunday 17 January. | Early-bird tickets go on sale Sunday 17 January, and sign-ups get them days before anyone else. |
+| Early bird tickets (offer, one block under the wordmark; bold = **…**) | An afternoon of wine, cheese, local food and guest DJs. Sign up and get **early-bird tickets days before anyone else**. On sale **Sunday 17 January**. | Early-bird tickets go on sale Sunday 17 January, and sign-ups get them days before anyone else. |
 | Event description (top of the info section, under the hero) | Winemakers, cheesemakers and local food makers pouring and plating all afternoon, while guest DJs play jazz, funk, soul and disco records on a proper vintage hi-fi. In the Dorian LeGallienne Room and Atrium, Eltham. Arrive any time from noon and stay till the last record, with a taste at every table. | — |
 | Sign-up button | Get first access (submitting: Signing up…) | — |
 | Sign-up success | You’re in. / We’ll email you before tickets go on sale to everyone else. | — |

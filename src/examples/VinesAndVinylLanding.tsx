@@ -344,9 +344,14 @@ export interface SignupStateProps {
   signupError?: SignupFormErrorKind;
 }
 
+// One block (2026-11-28): what the day is, then the offer. SignupForm sets the
+// lead-in bold, so the plain parts opt back to regular and only the offer and
+// on-sale date stay bold.
 const signupLeadIn = (
   <>
-    Sign up and get early-bird tickets days before anyone else. On sale Sunday 17 January.
+    <span className="font-normal">An afternoon of wine, cheese, local food and guest DJs. Sign up and get </span>
+    early-bird tickets days before anyone else<span className="font-normal">. On sale </span>
+    Sunday 17&nbsp;January<span className="font-normal">.</span>
   </>
 );
 
@@ -494,16 +499,8 @@ const Hero = ({ signupState, signupError }: SignupStateProps) => {
 
       <div
         className="relative z-10 flex flex-col items-center"
-        // Descriptor → offer: 16px on phones (2026-11-28; was 40, which split
-        // the pair), 48px from tablet.
-        style={{ gap: fluid([MOBILE, 'spacing-02'], [TABLET, 'spacing-06']), paddingInline: heroPaddingInline }}
+        style={{ gap: fluid([MOBILE, 'spacing-05'], [TABLET, 'spacing-06']), paddingInline: heroPaddingInline }}
       >
-        {/* What the day is, before the ask (2026-11-28): cold ad traffic needs it
-            and the full description sits below the fold. label (13px), a step
-            under the 15px bold offer line. */}
-        <p className="m-0 text-center font-manrope text-label font-medium text-text-primary">
-          An afternoon of wine, cheese, local food and guest DJs.
-        </p>
         <SignupForm
           onSubmit={submitSignup}
           leadIn={signupLeadIn}
