@@ -302,13 +302,15 @@ const heroArt = (
 // seal is drawn centred behind the text and rotated, at each variant's own
 // size; the text is real content (not decorative) and the seal shape is
 // aria-hidden. Positioned against the hero's top-right corner. Mobile top is
-// 70px, not Figma's 18px (2026-10-29): at 18 the seal's top points were cut
-// off by the viewport edge; 70 keeps the whole seal in view and clear of the
-// lock-up. Tablet and desktop still match Figma.
+// 60px, not Figma's 18px: at 18 the seal's top points were cut off by the
+// viewport edge (moved to 70 on 2026-10-29); 60 since 2026-11-28, so the
+// wordmark could sit higher and the whole hero fit a 390x664 phone, while
+// keeping the seal's points in view; right 32 → 24px the same day so it
+// clears the lock-up's gold cloud. Tablet and desktop still match Figma.
 const DateSeal = () => (
   <div
     className="absolute flex w-[124px] flex-col items-center tablet:w-[191px]"
-    style={{ right: fluid([MOBILE, 32], [TABLET, 37], [DESKTOP, 56]), top: fluid([MOBILE, 70], [TABLET, 74], [DESKTOP, 112]) }}
+    style={{ right: fluid([MOBILE, 24], [TABLET, 37], [DESKTOP, 56]), top: fluid([MOBILE, 60], [TABLET, 74], [DESKTOP, 112]) }}
   >
     <Illustration name="seal" className="pointer-events-none absolute left-1/2 top-1/2 w-[198.506px] -translate-x-1/2 -translate-y-1/2 -rotate-8 tablet:w-[305.242px]" />
     <p className="relative flex w-full flex-col items-center gap-00 text-center text-text-on-highlight">
@@ -342,10 +344,14 @@ export interface SignupStateProps {
   signupError?: SignupFormErrorKind;
 }
 
+// One block (2026-11-28): what the day is, then the offer. SignupForm sets the
+// lead-in bold, so the plain parts opt back to regular and only the offer
+// sentence and on-sale date stay bold.
 const signupLeadIn = (
   <>
-    Sign up for first access to <span className="text-text-accent">early-bird tickets</span> in January — a day
-    before everyone else.
+    <span className="font-normal">An afternoon of wine, cheese, local food and guest DJs. </span>
+    Sign up and get early-bird tickets days before anyone else<span className="font-normal">. On sale </span>
+    Sunday 17&nbsp;January<span className="font-normal">.</span>
   </>
 );
 
@@ -454,8 +460,11 @@ const Hero = ({ signupState, signupError }: SignupStateProps) => {
           on tablet, which would put the description's first line on the fade.
           Tablet holds 0 instead, so the description stays on solid ground. */}
       <div
-        className="relative flex flex-col items-center gap-03 pb-03"
-        style={{ paddingTop: fluid([MOBILE, 'spacing-10'], [TABLET, 'spacing-09']), paddingInline: heroPaddingInline }}
+        className="relative flex flex-col items-center gap-03 pb-02 @min-[768px]:pb-03"
+        // Mobile top 128 → 96px and bottom 24 → 16px (2026-11-28) so the whole
+        // hero, descriptor and form included, fits a 390x664 phone without
+        // scrolling. 96, not less: any higher and the date seal covers "vines".
+        style={{ paddingTop: fluid([MOBILE, 'spacing-09'], [TABLET, 'spacing-09']), paddingInline: heroPaddingInline }}
       >
         <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
           {/* 3:2 photo, top-anchored and centred. 665px wide on mobile (the
@@ -496,7 +505,7 @@ const Hero = ({ signupState, signupError }: SignupStateProps) => {
           onSubmit={submitSignup}
           leadIn={signupLeadIn}
           leadInSize="small"
-          submitLabel="Sign up"
+          submitLabel="Get first access"
           submitIcon={false}
           submittingLabel="Signing up…"
           successHeading="You’re in."
