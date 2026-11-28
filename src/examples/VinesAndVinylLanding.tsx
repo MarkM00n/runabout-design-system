@@ -345,12 +345,12 @@ export interface SignupStateProps {
 }
 
 // One block (2026-11-28): what the day is, then the offer. SignupForm sets the
-// lead-in bold, so the plain parts opt back to regular and only the offer and
-// on-sale date stay bold.
+// lead-in bold, so the plain parts opt back to regular and only the offer
+// sentence and on-sale date stay bold.
 const signupLeadIn = (
   <>
-    <span className="font-normal">An afternoon of wine, cheese, local food and guest DJs. Sign up and get </span>
-    early-bird tickets days before anyone else<span className="font-normal">. On sale </span>
+    <span className="font-normal">An afternoon of wine, cheese, local food and guest DJs. </span>
+    Sign up and get early-bird tickets days before anyone else<span className="font-normal">. On sale </span>
     Sunday 17&nbsp;January<span className="font-normal">.</span>
   </>
 );
