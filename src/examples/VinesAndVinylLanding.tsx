@@ -265,10 +265,12 @@ const heroArt = (
       <Illustration name="sparkle" colour="primary" />
     </Deco>
     {/* Secondary sparkle on the left — every frame: top left on mobile and
-        desktop, beside the logo on tablet. */}
+        desktop, beside the logo on tablet. Mobile y is 32px above Figma's
+        (2026-11-28): the logo moved up 32px (top padding 128 → 96), and at
+        Figma's y this sparkle lands on the logo's gold cloud. */}
     <Deco
       x={['left', fluid([MOBILE, 69.07], [TABLET, 90.76], [DESKTOP, 341.44])]}
-      y={['top', fluid([MOBILE, 83.09], [TABLET, 344.34], [DESKTOP, 99.7])]}
+      y={['top', fluid([MOBILE, 51.09], [TABLET, 344.34], [DESKTOP, 99.7])]}
       width={fluid([MOBILE, 54], [TABLET, 48], [DESKTOP, 84])}
       rotate={fluidAngle([MOBILE, -15], [TABLET, -20], [DESKTOP, -15])}
     >
@@ -440,11 +442,11 @@ const Hero = ({ signupState, signupError }: SignupStateProps) => {
     // photo band can sit under the art (-z-10) without escaping below its fill.
     <section
       data-mode="brand"
-      // Space under the form (2026-11-16): 160px on phones (spacing-10 +
-      // spacing-04), 192px from the 768px tablet frame up (spacing-10 +
+      // Space under the form: 128px on phones (spacing-10; 160 → 128 on
+      // 2026-11-28), 192px from the 768px tablet frame up (spacing-10 +
       // spacing-07); the scale stops at 128. The record is bottom-anchored, so
       // it moves with the hero's bottom edge and keeps clear of the form.
-      className="relative isolate w-full overflow-hidden bg-surface-section pb-[calc(var(--spacing-10)+var(--spacing-04))] @min-[768px]:pb-[calc(var(--spacing-10)+var(--spacing-07))]"
+      className="relative isolate w-full overflow-hidden bg-surface-section pb-10 @min-[768px]:pb-[calc(var(--spacing-10)+var(--spacing-07))]"
     >
       {heroArt}
       <DateSeal />
@@ -545,10 +547,11 @@ const InfoItem = ({ art, title, children }: InfoItemProps) => (
 );
 
 const Info = () => (
-  // Info — On Light.
+  // Info — On Light. Top padding 64px on phones (2026-11-28; was 96), 96px
+  // from 768px.
   <section
     data-mode="light"
-    className="flex w-full flex-wrap justify-center gap-x-07 gap-y-05 bg-surface-section py-09"
+    className="flex w-full flex-wrap justify-center gap-x-07 gap-y-05 bg-surface-section pb-09 pt-07 @min-[768px]:pt-09"
     style={{ paddingInline: fluid([MOBILE, 'spacing-04'], [TABLET, 'spacing-10']) }}
   >
     {/* Event description (moved here from the hero 2026-11-16, so the hero is
