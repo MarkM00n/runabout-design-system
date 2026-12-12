@@ -6,6 +6,9 @@ Branded template for every Vines & Vinyl email sent from Kit. Design source:
 | File | What it is |
 |---|---|
 | `template.html` | The Kit HTML template: header art (one image), the content slot, dark footer with the required unsubscribe link and address. |
+| `template-no-header.html` | Same footer, no header art; closes with the terracotta event panel. Used for the November 2026 email. |
+| `template-december.html` | No header; closes with the December 2026 hall-photo panel (one image) above the dark footer. Pair with `broadcasts/2026-12-save-the-date.html`. |
+| `broadcasts/` | The body HTML of each email sent, pasted into a Kit HTML block. Image URLs are pinned to a commit so jsDelivr caching can't serve an old file. |
 | `snippets/hero-copy.html` | Headline, paragraph and cream button on the ink hero surface. Goes first. |
 | `snippets/info-section.html` | Cream section: illustration, heading, paragraph, optional dark button. Repeat as needed. |
 | `snippets/full-width-image.html` | Edge-to-edge 600px photo. |
