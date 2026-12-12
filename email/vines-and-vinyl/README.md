@@ -33,6 +33,18 @@ Plain text typed outside a snippet still works — it's styled for the ink hero 
 
 Send yourself a test every time: Gmail (web + app), Apple Mail and Outlook all render email differently.
 
+## Line breaks in text blocks (Mark, 13 Dec 2026)
+
+Never let a bold phrase split across two lines, and never leave one word
+alone on the last line of a text block. Both happened in a phone test of
+the December email ("full" on one line, "line-up" on the next).
+
+- Wrap every bold phrase in `white-space:nowrap` and join its words with
+  `&nbsp;`, e.g. `<strong style="white-space:nowrap;">full&nbsp;line-up</strong>`.
+- Join the last two words of every paragraph, heading and sign-off with
+  `&nbsp;` (`email you the&nbsp;link.`).
+- Check the Kit phone preview and a real phone before every send.
+
 ## Why it's built this way
 
 - **Header is one image.** The Lock-up, the overlapping grapes, the seal and rotated
